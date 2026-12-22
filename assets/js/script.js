@@ -16,6 +16,23 @@ sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); }
 
 
 
+// years of experience, counted from the month in data-years-since
+// rounded down to the nearest half year, for example 2.5 or 3
+const yearsSince = function (startMonth, today) {
+  const [year, month] = startMonth.split("-").map(Number);
+  const months = (today.getFullYear() - year) * 12 + today.getMonth() + 1 - month;
+  return Math.floor(months / 6) / 2;
+}
+
+document.querySelectorAll("[data-years-since]").forEach(function (elem) {
+  const years = yearsSince(elem.dataset.yearsSince, new Date());
+
+  // keep the number in the HTML if the visitor's clock is wrong
+  if (years > Number(elem.textContent)) elem.textContent = years;
+});
+
+
+
 // testimonials variables
 const testimonialsItem = document.querySelectorAll("[data-testimonials-item]");
 const modalContainer = document.querySelector("[data-modal-container]");

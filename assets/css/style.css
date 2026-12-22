@@ -2306,3 +2306,6 @@ textarea.form-input::-webkit-resizer {
   .screens-mobile { overflow-x: visible; }
   .screens-mobile li { flex: 1 1 0; }
 }
+
+/* spans are blocks by default on this site, so keep this number inside its sentence */
+[data-years-since] { display: inline; }
