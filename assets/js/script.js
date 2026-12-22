@@ -115,6 +115,24 @@ for (let i = 0; i < filterBtn.length; i++) {
 
 
 
+// project screens: click one to enlarge it
+const screenViewer = document.querySelector("[data-screen-viewer]");
+const screenLarge = document.querySelector("[data-screen-large]");
+
+document.querySelectorAll("[data-screen]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    const image = this.querySelector("img");
+    screenLarge.src = image.src;
+    screenLarge.alt = image.alt;
+    screenViewer.showModal();
+  });
+});
+
+// close with the button or by clicking anywhere else in the viewer
+screenViewer.addEventListener("click", function () { screenViewer.close(); });
+
+
+
 // contact form variables
 const form = document.querySelector("[data-form]");
 const formInputs = document.querySelectorAll("[data-form-input]");
